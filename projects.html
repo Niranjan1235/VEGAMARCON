@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects - Vegamarcon Constructions & Interiors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --matte-black: #0e0e0e;
+            --light-gold: #d4af37;
+            --dark-gold: #b8941f;
+            --light-gray: #f5f5f5;
+            --medium-gray: #888;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--matte-black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--light-gold);
+        }
+
+        .section-header p {
+            color: var(--medium-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            border: 2px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--light-gold);
+            color: var(--matte-black);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--light-gold);
+            border: 2px solid var(--light-gold);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-gold);
+            color: var(--matte-black);
+            transform: translateY(-3px);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(14, 14, 14, 0.95);
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light-gold);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--light-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(14, 14, 14, 0.8), rgba(14, 14, 14, 0.8)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .breadcrumb {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--light-gold);
+        }
+
+        .breadcrumb span {
+            margin: 0 10px;
+            color: var(--medium-gray);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--medium-gray);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
+            border-color: var(--light-gold);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .project-description {
+            color: var(--medium-gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .project-location {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+
+        .project-location i {
+            color: var(--light-gold);
+            margin-right: 8px;
+        }
+
+        .project-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .project-buttons .btn {
+            flex: 1;
+            padding: 10px 15px;
+        }
+
+        /* Completed Projects Section */
+        .completed-projects {
+            background-color: rgba(20, 20, 20, 0.9);
+        }
+
+        .completed-project-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .completed-project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .completed-project-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: all 0.5s ease;
+        }
+
+        .completed-project-card:hover .completed-project-image {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .completed-project-content {
+            padding: 25px;
+        }
+
+        .completed-project-title {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+
+        .project-year {
+            color: var(--light-gold);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .completed-project-description {
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Contact CTA Section */
+        .contact-cta {
+            background: linear-gradient(135deg, var(--matte-black) 0%, var(--dark-gold) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1600585154340-9633f73c5bca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            opacity: 0.1;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--light-gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--light-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--light-gold);
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: var(--medium-gray);
+        }
+
+        .footer-contact i {
+            color: var(--light-gold);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background-color: var(--light-gold);
+            color: var(--matte-black);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: var(--light-gold);
+            margin-top: 5px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--matte-black);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero {
+                margin-top: 80px;
+                height: 60vh;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-buttons {
+                flex-direction: column;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Vegamarcon</a>
+                <ul class="nav-links">
+                    <li><a href="homepage.html">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="interiors.html">Interiors</a></li>
+                    <li><a href="#" class="active">Projects</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="breadcrumb">
+                    <a href="#">Home</a>
+                    <span>/</span>
+                    <a href="#" class="active">Projects</a>
+                </div>
+                <h1>Our Projects</h1>
+                <p>From blueprint to brilliance — explore our ongoing and completed projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ongoing Projects Section -->
+    <section class="ongoing-projects">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Ongoing Projects</h2>
+                <p>Discover our current projects that are shaping the future of urban living and commercial spaces.</p>
+            </div>
+            <div id="ongoing-projects-container" class="projects-grid">
+                <!-- Ongoing projects will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Completed Projects Section -->
+    <section class="completed-projects">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Completed Projects</h2>
+                <p>Explore our portfolio of successfully delivered projects that showcase our commitment to excellence.</p>
+            </div>
+            <div id="completed-projects-container" class="projects-grid">
+                <!-- Completed projects will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="contact-cta">
+        <div class="container">
+            <div class="cta-content fade-in">
+                <h2>Looking to build or design your dream space?</h2>
+                <p>Reach out to Vegamarcon today and let's create something extraordinary together.</p>
+                <a href="#" class="btn btn-primary">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Vegamarcon</h3>
+                    <p class="tagline">Building Excellence, Crafting Interiors.</p>
+                    <p>Transforming visions into extraordinary spaces with precision, passion, and unparalleled craftsmanship.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Projects</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Construction</a></li>
+                        <li><a href="#">Interior Design</a></li>
+                        <li><a href="#">Renovation</a></li>
+                        <li><a href="#">Architecture</a></li>
+                        <li><a href="#">Consultation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Construction Avenue, Metro City</p>
+                        <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> info@vegamarcon.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Vegamarcon Constructions & Interiors. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Project Data - You can easily add more projects here
+        const ongoingProjects = [
+            {
+                id: 1,
+                title: "Skyline Residency",
+                description: "Premium 2 & 3 BHK Apartments in Electronic City with modern amenities and sustainable design.",
+                location: "Electronic City, Bangalore",
+                image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+            },
+            {
+                id: 2,
+                title: "Luxuria Villas",
+                description: "Exclusive gated community with luxury villas featuring private gardens and premium finishes.",
+                location: "Whitefield, Bangalore",
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80"
+            },
+            {
+                id: 3,
+                title: "Tech Park One",
+                description: "State-of-the-art commercial complex with smart office spaces and retail outlets.",
+                location: "HITEC City, Hyderabad",
+                image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+            },
+            {
+                id: 4,
+                title: "Green Valley Apartments",
+                description: "Eco-friendly residential complex with rainwater harvesting and solar power systems.",
+                location: "Pune, Maharashtra",
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+            },
+            {
+                id: 5,
+                title: "Marina Bay Commercial",
+                description: "Premium waterfront commercial space with panoramic views and luxury amenities.",
+                location: "Chennai, Tamil Nadu",
+                image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
+            },
+            {
+                id: 6,
+                title: "Urban Lofts",
+                description: "Contemporary loft-style apartments in the heart of the city with smart home features.",
+                location: "Mumbai, Maharashtra",
+                image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80"
+            }
+        ];
+
+        const completedProjects = [
+            {
+                id: 1,
+                title: "Grand Habitat",
+                year: "2024",
+                description: "Delivered 120 premium apartments with full interiors, modern amenities, and sustainable features.",
+                image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80"
+            },
+            {
+                id: 2,
+                title: "Serenity Heights",
+                year: "2023",
+                description: "Luxury residential towers with panoramic city views, premium finishes, and exclusive clubhouse.",
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+            },
+            {
+                id: 3,
+                title: "Corporate Hub",
+                year: "2023",
+                description: "Modern commercial complex with Grade A office spaces, conference facilities, and food court.",
+                image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
+            },
+            {
+                id: 4,
+                title: "Harmony Residences",
+                year: "2022",
+                description: "Family-friendly residential community with parks, playgrounds, and community center.",
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80"
+            },
+            {
+                id: 5,
+                title: "Tech Valley Offices",
+                year: "2022",
+                description: "Innovative workspace design for tech companies with collaborative areas and modern amenities.",
+                image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
+            },
+            {
+                id: 6,
+                title: "Royal Mansions",
+                year: "2021",
+                description: "Luxury villas with private pools, landscaped gardens, and premium security features.",
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+            }
+        ];
+
+        // Function to generate ongoing project cards
+        function renderOngoingProjects() {
+            const container = document.getElementById('ongoing-projects-container');
+            
+            ongoingProjects.forEach(project => {
+                const projectCard = document.createElement('div');
+                projectCard.className = 'project-card fade-in';
+                
+                projectCard.innerHTML = `
+                    <img src="${project.image}" alt="${project.title}" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">${project.title}</h3>
+                        <p class="project-description">${project.description}</p>
+                        <div class="project-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${project.location}</span>
+                        </div>
+                        <div class="project-buttons">
+                            <a href="#" class="btn btn-primary">Contact Now</a>
+                            <a href="#" class="btn btn-secondary">Download Brochure</a>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(projectCard);
+            });
+        }
+
+        // Function to generate completed project cards
+        function renderCompletedProjects() {
+            const container = document.getElementById('completed-projects-container');
+            
+            completedProjects.forEach(project => {
+                const projectCard = document.createElement('div');
+                projectCard.className = 'completed-project-card fade-in';
+                
+                projectCard.innerHTML = `
+                    <img src="${project.image}" alt="${project.title}" class="completed-project-image">
+                    <div class="completed-project-content">
+                        <h3 class="completed-project-title">${project.title}</h3>
+                        <span class="project-year">Completed ${project.year}</span>
+                        <p class="completed-project-description">${project.description}</p>
+                        <a href="#" class="btn btn-secondary">View Details</a>
+                    </div>
+                `;
+                
+                container.appendChild(projectCard);
+            });
+        }
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOnScroll = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderOngoingProjects();
+            renderCompletedProjects();
+            
+            // Re-initialize scroll animations for dynamically added elements
+            setTimeout(() => {
+                const newFadeElements = document.querySelectorAll('.fade-in');
+                newFadeElements.forEach(element => {
+                    appearOnScroll.observe(element);
+                });
+            }, 100);
+        });
+
+        // Function to add a new ongoing project (for future use)
+        function addOngoingProject(project) {
+            ongoingProjects.push(project);
+            const container = document.getElementById('ongoing-projects-container');
+            
+            const projectCard = document.createElement('div');
+            projectCard.className = 'project-card fade-in';
+            
+            projectCard.innerHTML = `
+                <img src="${project.image}" alt="${project.title}" class="project-image">
+                <div class="project-content">
+                    <h3 class="project-title">${project.title}</h3>
+                    <p class="project-description">${project.description}</p>
+                    <div class="project-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${project.location}</span>
+                    </div>
+                    <div class="project-buttons">
+                        <a href="#" class="btn btn-primary">Contact Now</a>
+                        <a href="#" class="btn btn-secondary">Download Brochure</a>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(projectCard);
+            
+            // Re-initialize scroll animation for the new element
+            appearOnScroll.observe(projectCard);
+        }
+
+        // Function to add a new completed project (for future use)
+        function addCompletedProject(project) {
+            completedProjects.push(project);
+            const container = document.getElementById('completed-projects-container');
+            
+            const projectCard = document.createElement('div');
+            projectCard.className = 'completed-project-card fade-in';
+            
+            projectCard.innerHTML = `
+                <img src="${project.image}" alt="${project.title}" class="completed-project-image">
+                <div class="completed-project-content">
+                    <h3 class="completed-project-title">${project.title}</h3>
+                    <span class="project-year">Completed ${project.year}</span>
+                    <p class="completed-project-description">${project.description}</p>
+                    <a href="#" class="btn btn-secondary">View Details</a>
+                </div>
+            `;
+            
+            container.appendChild(projectCard);
+            
+            // Re-initialize scroll animation for the new element
+            appearOnScroll.observe(projectCard);
+        }
+    </script>
+</body>
+</html>
